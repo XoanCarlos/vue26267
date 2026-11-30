@@ -16,7 +16,7 @@
           to="/empleo"
           class="text-white hover:text-[#ffe66d] transition-colors underline-offset-2 hover:underline font-medium"
         >
-          Empleo
+          Traballa con nós
         </router-link>
       </li>
     </ul>

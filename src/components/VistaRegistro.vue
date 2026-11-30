@@ -1,4 +1,3 @@
-```vue
 <template>
   <div class="min-h-[80vh] flex items-center justify-center px-4 py-8">
     <div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-6 md:p-8">
@@ -6,7 +5,6 @@
       <h2 class="text-2xl font-bold text-center text-[#1ca285] mb-2">
         Crear cuenta
       </h2>
-
 
       <!-- Formulario -->
       <form @submit.prevent="registrar">
@@ -103,7 +101,7 @@
         <button
           type="submit"
           :disabled="!dniValido || password !== repetirPassword || !password"
-          class="w-30 py-3 rounded-xl font-semibold text-white bg-[#1ca285] hover:bg-[#168c72] transition-colors cursor-pointer disabled:bg-gray-300 disabled:cursor-not-allowed"
+          class="w-full py-3 rounded-xl font-semibold text-white bg-[#1ca285] hover:bg-[#168c72] transition-colors cursor-pointer disabled:bg-gray-300 disabled:cursor-not-allowed"
         >
           Registrarse
         </button>
@@ -124,6 +122,7 @@
 </template>
 
 <script setup>
+import { registroUsuario } from "../api/auth";
 import { ref } from "vue";
 
 const dni = ref("");
@@ -140,15 +139,11 @@ const dniValido = ref(false);
 const errorDni = ref(false);
 const errorEmail = ref(false);
 
-function registrar() {
+async function registrar() {
   mensaje.value = "";
   error.value = false;
 
-  if (!validarDniNie()) {
-    return;
-  }
-
-  if (!validarEmail()) {
+  if (!validarDniNie() || !validarEmail()) {
     return;
   }
 
@@ -164,7 +159,25 @@ function registrar() {
     return;
   }
 
-  mensaje.value = "Datos validados correctamente.";
+  try {
+    await registroUsuario({
+      dni: dni.value,
+      email: email.value,
+      password: password.value,
+    });
+
+    mensaje.value = "Cuenta creada correctamente.";
+  } catch (err) {
+    error.value = true;
+    // Esto extraerá el mensaje exacto que devuelve tu servidor (ej. "El usuario ya existe" o "Faltan datos")
+    mensaje.value =
+      err.response?.data?.mensaje ||
+      err.response?.data?.message ||
+      err.response?.data?.error ||
+      err.message ||
+      "Error al registrar el usuario.";
+    console.log("Detalle completo del error 400:", err.response?.data);
+  }
 }
 
 const validarEmail = () => {

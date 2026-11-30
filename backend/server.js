@@ -8,8 +8,7 @@ import pacientesRutas from './rutas/pacientes.rutas.js';
 import doctoresRutas from './rutas/doctores.rutas.js'; 
 import citasRutas from './rutas/citas.rutas.js';
 import empleoRutas from './rutas/empleo.rutas.js';
-//importa el modelo de doctor y las funciones de la api de doctores 
-//importa el modelo de paciente y las funciones de la api de pacientes
+import authRutas from './rutas/usuarios.rutas.js'
 
 
 // Creamos la aplicación Express
@@ -20,6 +19,7 @@ app.use('/api/pacientes', pacientesRutas); //usa el modelo de paciente y funcion
 app.use('/api/doctores', doctoresRutas); //usa el modelo de doctor y funciones
 app.use('/api/citas', citasRutas);
 app.use('/api/empleo', empleoRutas);
+app.use('/api/auth', authRutas ); //usa el modelo de usuario y funciones
 
 //USA EL PUERTO definido en la variables de entorno y si no coge el 3000
 const PORT = process.env.PORT || 3000;
