@@ -3,7 +3,9 @@ import fs from "fs";
 import cors from "cors"; //evita bloqueos entre servidores
 import "dotenv/config";
 import mongoose from "mongoose";
+import bcrypt from "bcrypt";
 
+import Usuario from "./modelos/Usuario.js";
 import pacientesRutas from './rutas/pacientes.rutas.js';
 import doctoresRutas from './rutas/doctores.rutas.js'; 
 import citasRutas from './rutas/citas.rutas.js';
@@ -54,15 +56,29 @@ app.get("/api/especialidades", (req, res) => {
   res.json(datosJson);
 });
 
-
+//
+async function creaAdmin() {
+  const existeAdmin = await Usuario.findOne({ rol: "admin" });
+  if (!existeAdmin) {
+    const passHash = await bcrypt.hash("admin123", 10); // o desde process.env.ADMIN_PASS
+    await Usuario.create({
+      dniusu: "99999999R",
+      mailusu: "admin@sanidadteis.com",
+      passusu: passHash,
+      rol: "admin",
+    });
+    console.log("Usuario admin creado por defecto");
+  }
+}
 
 // Ponemos el servidor a escuchar en el puerto 3000
 
 async function iniciaServer(){
     try{
       //conectamos con mongodb
-      await  mongoose.connect(MONGO_URI);
+      await mongoose.connect(MONGO_URI);
       console.log("Conectado a MongoDB");
+      await creaAdmin();
       app.listen(PORT, () => {
       console.log(`Servidor funcionando en http://localhost:${PORT}`);
         });

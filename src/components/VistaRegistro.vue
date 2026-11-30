@@ -103,7 +103,7 @@
           :disabled="!dniValido || password !== repetirPassword || !password"
           class="w-full py-3 rounded-xl font-semibold text-white bg-[#1ca285] hover:bg-[#168c72] transition-colors cursor-pointer disabled:bg-gray-300 disabled:cursor-not-allowed"
         >
-          Registrarse
+           {{ cargando ? "Registrando..." : "Registrarse" }}
         </button>
       </form>
 
@@ -129,7 +129,7 @@ const dni = ref("");
 const email = ref("");
 const password = ref("");
 const repetirPassword = ref("");
-
+const cargando = ref(false);
 const mostrarPassword = ref(false);
 const mostrarRepetir = ref(false);
 
@@ -158,7 +158,7 @@ async function registrar() {
     error.value = true;
     return;
   }
-
+  cargando.value = true;
   try {
     await registroUsuario({
       dni: dni.value,
@@ -167,6 +167,7 @@ async function registrar() {
     });
 
     mensaje.value = "Cuenta creada correctamente.";
+    limpiarForm();
   } catch (err) {
     error.value = true;
     // Esto extraerá el mensaje exacto que devuelve tu servidor (ej. "El usuario ya existe" o "Faltan datos")
@@ -177,6 +178,8 @@ async function registrar() {
       err.message ||
       "Error al registrar el usuario.";
     console.log("Detalle completo del error 400:", err.response?.data);
+  } finally{
+    cargando.value = false; 
   }
 }
 
@@ -195,14 +198,28 @@ const validarEmail = () => {
   }
 };
 
+const limpiarForm = () => {
+  dni.value = "";
+  email.value = "";
+  password.value = "";
+  repetirPassword.value = "";
+
+  dniValido.value = false;
+  errorDni.value = false;
+  errorEmail.value = false;
+
+  mostrarPassword.value = false;
+  mostrarRepetir.value = false;
+};
+
 const validarDniNie = () => {
   const valor = dni.value.trim().toUpperCase();
 
-  if (!valor || valor === "EL DNI O NIE NO ES VÁLIDO.") {
-    dniValido.value = false;
-    errorDni.value = false;
-    return false;
-  }
+if (!valor) {
+  dniValido.value = false;
+  errorDni.value = false;
+  return false;
+}
 
   const letras = "TRWAGMYFPDXBNJZSQVHLCKE";
   const dniRegex = /^[0-9]{8}[A-Z]$/;
@@ -229,7 +246,8 @@ const validarDniNie = () => {
     errorDni.value = false;
     dni.value = valor;
   }
-
   return valido;
 };
+
+
 </script>
