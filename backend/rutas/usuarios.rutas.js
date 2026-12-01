@@ -104,10 +104,12 @@ router.post("/login", async (req, res) => {
   // Obtenemos el identificador del usuario. Se aceptan dos posibles nombres de campo:
   // dniusu, mailusu  Si no se recibe ninguno, se utiliza una cadena vacía.
   const identificador = (
-    req.body.dniusu ||
-    req.body.mailusu ||
-    ""
-  ).trim();
+  req.body.usuario ||
+  req.body.dniusu ||
+  req.body.mailusu ||
+  ""
+).trim();
+
 
   // Obtenemos la contraseña. // Se aceptan los campos passusu o password.
   const passusu = req.body.passusu || req.body.password || "";

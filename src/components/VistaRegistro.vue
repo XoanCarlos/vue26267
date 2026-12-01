@@ -7,7 +7,10 @@
       </h2>
 
       <!-- Formulario -->
-      <form @submit.prevent="registrar">
+      <form
+        class="w-full flex flex-col gap-4"
+        @submit.prevent="registrar"
+      >
         <!-- DNI -->
         <div class="mb-4">
           <input
@@ -15,12 +18,12 @@
             type="text"
             placeholder="Introduzca su DNI"
             :maxlength="errorDni ? 35 : 9"
-            @blur="validarDniNie"
-            @focus="if (errorDni) { dni = ''; errorDni = false; }"
             required
             class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 text-center uppercase transition-colors"
             :class="errorDni ? 'border-red-400 text-red-500 focus:ring-red-400' : 'border-gray-300 focus:ring-[#1ca285] focus:border-transparent'"
-          />
+            @blur="validarDniNie"
+            @focus="if (errorDni) { dni = ''; errorDni = false; }"
+          >
         </div>
 
         <!-- Correo electrónico -->
@@ -29,12 +32,12 @@
             v-model.trim="email"
             type="email"
             placeholder="Introduzca su correo electrónico"
-            @blur="validarEmail"
-            @focus="if (errorEmail) { email = ''; errorEmail = false; }"
             required
             class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 text-center transition-colors"
             :class="errorEmail ? 'border-red-400 text-red-500 focus:ring-red-400' : 'border-gray-300 focus:ring-[#1ca285] focus:border-transparent'"
-          />
+            @blur="validarEmail"
+            @focus="if (errorEmail) { email = ''; errorEmail = false; }"
+          >
         </div>
 
         <!-- Contraseña -->
@@ -46,8 +49,8 @@
               placeholder="Introduzca su contraseña"
               required
               minlength="6"
-              class="w-full px-4 py-3 pr-12 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1ca285] focus:border-transparent"
-            />
+              class="w-full text-center px-4 py-3 pr-12 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1ca285] focus:border-transparent"
+            >
 
             <button
               type="button"
@@ -68,8 +71,8 @@
               placeholder="Repita su contraseña"
               required
               minlength="6"
-              class="w-full px-4 py-3 pr-12 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1ca285] focus:border-transparent"
-            />
+              class="w-full text-center px-4 py-3 pr-12 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1ca285] focus:border-transparent"
+            >
 
             <button
               type="button"
@@ -103,7 +106,7 @@
           :disabled="!dniValido || password !== repetirPassword || !password"
           class="w-full py-3 rounded-xl font-semibold text-white bg-[#1ca285] hover:bg-[#168c72] transition-colors cursor-pointer disabled:bg-gray-300 disabled:cursor-not-allowed"
         >
-           {{ cargando ? "Registrando..." : "Registrarse" }}
+          {{ cargando ? "Registrando..." : "Registrarse" }}
         </button>
       </form>
 

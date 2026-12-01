@@ -7,7 +7,7 @@
         :src="logo"
         alt="Sanidad Teis"
         class="w-[30px] h-[30px] mr-2 object-contain"
-      />
+      >
       <span>Sanidad Teis</span>
     </div>
 
@@ -92,7 +92,7 @@
       <li class="relative">
         <button
           type="button"
-          class="text-white hover:text-[#ffe66d] transition-colors py-1 px-2 cursor-pointer"
+          class="text-white hover:text-[#ffe66d] transition-colors py-1 px-14  cursor-pointer"
           title="Menú de usuario"
           aria-label="Menú de usuario"
           @click="mostrarMenu = !mostrarMenu"
@@ -107,7 +107,11 @@
             stroke-linecap="round"
             stroke-linejoin="round"
           >
-            <circle cx="12" cy="8" r="4" />
+            <circle
+              cx="12"
+              cy="8"
+              r="4"
+            />
             <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
           </svg>
         </button>
