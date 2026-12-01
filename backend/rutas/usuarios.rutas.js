@@ -104,7 +104,7 @@ router.post("/login", async (req, res) => {
   // dniusu, mailusu  Si no se recibe ninguno, se utiliza una cadena vacía.
   const identificador = (
   req.body.usuario ||
-  req.body.dniusu.toUpperCase() ||
+  req.body.dniusu?.toUpperCase() ||
   req.body.mailusu ||
   ""
 ).trim();

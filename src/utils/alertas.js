@@ -30,6 +30,7 @@ export const alertaInfo = (mensaje, titulo = 'Información') => {
         title: titulo,
         text: mensaje,
         confirmButtonText: 'Aceptar'
+        
     })
 }
 

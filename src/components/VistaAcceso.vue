@@ -102,6 +102,7 @@ import { ref } from "vue";
 import { useRouter } from "vue-router";
 import { loginUsuario } from "../api/auth";
 import { useauthStore } from "../store/authStore";
+import { alertaInfo } from "../utils/alertas";
 
 const router = useRouter();
 const authStore = useauthStore();
@@ -143,7 +144,9 @@ async function handleLogin() {
     });
 
     password.value = "";
+    alertaInfo("Bienvenido al sistema de Xestión de Sanidade Teis.");
     await router.push("/");
+
   } catch (err) {
     error.value = true;
     mensaje.value =

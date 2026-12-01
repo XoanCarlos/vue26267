@@ -92,7 +92,7 @@
       <li class="relative">
         <button
           type="button"
-          class="text-white hover:text-[#ffe66d] transition-colors py-1 px-14  cursor-pointer"
+          class="text-white hover:text-[#ffe66d] transition-colors py-1 px-7  cursor-pointer"
           title="Menú de usuario"
           aria-label="Menú de usuario"
           @click="mostrarMenu = !mostrarMenu"
@@ -119,9 +119,10 @@
         <!-- Menú desplegable -->
         <div
           v-if="mostrarMenu"
-          class="absolute top-full mt-2 w-36 bg-white rounded-lg shadow-lg border border-gray-200 overflow-hidden z-50"
+          class="absolute top-full mt-2 w-20 bg-white rounded-lg shadow-lg border border-gray-200 overflow-hidden z-50"
         >
           <RouterLink
+            v-if="!authStore.estaAutenticado"
             to="/vista-registro"
             class="relative block px-1 py-1 text-sm text-gray-700 hover:bg-[#168c72] hover:text-[#ffffff]"
             @click="
@@ -133,6 +134,7 @@
           </RouterLink>
 
           <RouterLink
+            v-if="!authStore.estaAutenticado"
             to="/vista-acceso"
             class="relative block px-1 py-1 text-sm text-gray-700 hover:bg-[#168c72] hover:text-[#ffffff]"
             @click="
@@ -142,6 +144,15 @@
           >
             Acceso
           </RouterLink>
+
+          <button
+            v-if="authStore.estaAutenticado"
+            type="button"
+            class="relative block w-full px-1 py-1 text-center text-sm text-gray-700 hover:bg-[#168c72] hover:text-[#ffffff]"
+            @click="cerrarSesion"
+          >
+            Logout
+          </button>
         </div>
       </li>
     </ul>
@@ -151,6 +162,17 @@
 <script setup>
 import { ref } from "vue";
 import logo from "../assets/img/favicon2.png";
+import { useauthStore } from "../store/authStore";
+import { alertaInfo } from "../utils/alertas";
+
 const mostrarMenu = ref(false);
 const isOpen = ref(false);
+const authStore = useauthStore();
+console.log("Estado de autenticación:", authStore.estaAutenticado, authStore.usuario, authStore.token, authStore.rol);
+function cerrarSesion() {
+  authStore.logout();
+  mostrarMenu.value = false;
+  isOpen.value = false;
+  alertaInfo("Sesión cerrada correctamente.");  
+}
 </script>
