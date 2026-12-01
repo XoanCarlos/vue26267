@@ -9,7 +9,7 @@ import Usuario from "./modelos/Usuario.js";
 import pacientesRutas from './rutas/pacientes.rutas.js';
 import doctoresRutas from './rutas/doctores.rutas.js'; 
 import citasRutas from './rutas/citas.rutas.js';
-import empleoRutas from './rutas/empleo.rutas.js';
+import empleoRutas from './rutas/empleo.rutas.js';  //no incluir de momento, no se usa
 import authRutas from './rutas/usuarios.rutas.js'
 
 
@@ -20,7 +20,7 @@ app.use(express.json()); //para que pueda leer json
 app.use('/api/pacientes', pacientesRutas); //usa el modelo de paciente y funciones
 app.use('/api/doctores', doctoresRutas); //usa el modelo de doctor y funciones
 app.use('/api/citas', citasRutas);
-app.use('/api/empleo', empleoRutas);
+app.use('/api/empleo', empleoRutas); //no incluir de momento, no se usa
 app.use('/api/auth', authRutas ); //usa el modelo de usuario y funciones
 
 //USA EL PUERTO definido en la variables de entorno y si no coge el 3000
@@ -68,6 +68,8 @@ async function creaAdmin() {
       rol: "admin",
     });
     console.log("Usuario admin creado por defecto");
+  } else {
+    console.log("Usuario admin ya existe");
   }
 }
 

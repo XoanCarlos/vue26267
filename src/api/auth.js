@@ -2,7 +2,7 @@
 import axios from "axios";
 
 // URL base de la API del servidor, donde se encuentran las rutas de autenticación.
-const API_URL = "http://localhost:3000/api/auth/";
+
 
 // Función para registrar un nuevo usuario.
 export async function registroUsuario({ dni, email, password }) {
@@ -26,6 +26,7 @@ export async function registroUsuario({ dni, email, password }) {
     throw error;
   }
 }
+const API_URL = "http://localhost:3000/api/auth/";
 
 // Función para iniciar sesión con el DNI o correo electrónico y la contraseña.
 export async function loginUsuario({ usuario, password }) {
@@ -36,7 +37,7 @@ export async function loginUsuario({ usuario, password }) {
       usuario,
       password,
     });
-
+    console.log("usuario logueado", response.data);
     // Devolvemos los datos recibidos, incluido el token JWT y el rol.
     return response.data;
 

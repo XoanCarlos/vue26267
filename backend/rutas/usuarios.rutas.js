@@ -17,7 +17,6 @@ if (!JWT_SECRET) {
 
 // REGISTRO DE USUARIOS
 
-
 // Definimos una ruta POST para registrar nuevos usuarios.
 router.post("/registro", async (req, res) => {
 
@@ -105,7 +104,7 @@ router.post("/login", async (req, res) => {
   // dniusu, mailusu  Si no se recibe ninguno, se utiliza una cadena vacía.
   const identificador = (
   req.body.usuario ||
-  req.body.dniusu ||
+  req.body.dniusu.toUpperCase() ||
   req.body.mailusu ||
   ""
 ).trim();
