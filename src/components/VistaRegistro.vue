@@ -18,7 +18,6 @@
             type="text"
             placeholder="Introduzca su DNI"
             :maxlength="errorDni ? 35 : 9"
-            required
             class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 text-center uppercase transition-colors"
             :class="errorDni ? 'border-red-400 text-red-500 focus:ring-red-400' : 'border-gray-300 focus:ring-[#1ca285] focus:border-transparent'"
             @blur="validarDniNie"
@@ -32,7 +31,6 @@
             v-model.trim="email"
             type="email"
             placeholder="Introduzca su correo electrónico"
-            required
             class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 text-center transition-colors"
             :class="errorEmail ? 'border-red-400 text-red-500 focus:ring-red-400' : 'border-gray-300 focus:ring-[#1ca285] focus:border-transparent'"
             @blur="validarEmail"
@@ -103,7 +101,7 @@
         <!-- Botón -->
         <button
           type="submit"
-          :disabled="!dniValido || password !== repetirPassword || !password"
+          :disabled="(!dni && !email) || (dni && email) || password !== repetirPassword || !password"
           class="w-full py-3 rounded-xl font-semibold text-white bg-[#1ca285] hover:bg-[#168c72] transition-colors cursor-pointer disabled:bg-gray-300 disabled:cursor-not-allowed"
         >
           {{ cargando ? "Registrando..." : "Registrarse" }}
@@ -146,7 +144,17 @@ async function registrar() {
   mensaje.value = "";
   error.value = false;
 
-  if (!validarDniNie() || !validarEmail()) {
+  if ((!dni.value && !email.value) || (dni.value && email.value)) {
+    mensaje.value = "Introduce solo el DNI o solo el correo electrónico.";
+    error.value = true;
+    return;
+  }
+
+  if (dni.value && !validarDniNie()) {
+    return;
+  }
+
+  if (email.value && !validarEmail()) {
     return;
   }
 

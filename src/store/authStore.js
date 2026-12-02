@@ -59,7 +59,7 @@ export const useauthStore = defineStore("auth", {
       this.mailusu = null;
       this.rol = null;
       this.token = null;
-
+      
       localStorage.removeItem(STORAGE_KEY);
     },
   },

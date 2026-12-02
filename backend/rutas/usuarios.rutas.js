@@ -30,19 +30,20 @@ const mailusu = req.body.mailusu?.trim().toLowerCase();
 // Obtenemos la contraseña introducida por el usuario.
 const passusu = req.body.passusu;
 
-// Comprobamos que todos los campos obligatorios estén completos. Si falta alguno,  error 400 solicitud incorrectq.
-  if (!dniusu || !mailusu || !passusu) {
+// El usuario debe indicar DNI o correo electrónico, pero no ambos.
+  if ((!dniusu && !mailusu) || (dniusu && mailusu) || !passusu) {
     return res.status(400).json({
-      message: "Todos los campos son obligatorios"
+      message: "Debe indicar solo DNI o solo correo electrónico y la contraseña"
     });
   }
 
   try {
 
     // Buscamos en la colección de usuarios si ya existe algún registro con el mismo DNI o con el mismo correo electrónico.
-    const existeUser = await Usuario.findOne({
-      $or: [{ dniusu }, { mailusu }],
-    });
+    const identificadores = [];
+    if (dniusu) identificadores.push({ dniusu });
+    if (mailusu) identificadores.push({ mailusu });
+    const existeUser = await Usuario.findOne({ $or: identificadores });
 
     // Si encontramos un usuario con alguno de esos datos, impedimos que se registre de nuevo.código409
     if (existeUser) {
@@ -53,9 +54,10 @@ const passusu = req.body.passusu;
 
     // Comprobamos si los datos introducidos pertenecen a un doctor que ya está registrado en la colección de doctores.
     // Para ello, comparamos el DNI o el correo electrónico.
-    const esDoctor = await Doctor.findOne({
-      $or: [{ dnidoc: dniusu }, { maildoc: mailusu }],
-    });
+    const datosDoctor = [];
+    if (dniusu) datosDoctor.push({ dnidoc: dniusu });
+    if (mailusu) datosDoctor.push({ maildoc: mailusu });
+    const esDoctor = await Doctor.findOne({ $or: datosDoctor });
 
     // Asignamos automáticamente el rol del usuario: Si existe como doctor, tendrá el rol "doctor".
     // En caso contrario, tendrá el rol "paciente".

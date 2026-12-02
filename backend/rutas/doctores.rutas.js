@@ -65,7 +65,7 @@ router.post("/", async (req, res) => {
 // Modificar doctor
 router.put("/:id", async (req, res) => {
   try {
-    const doctor = await Doctor.findOneAndUpdate(
+    const doctor = await Doctor.findOneAndReplace(
       { _id: req.params.id },
       req.body,
       { new: true },

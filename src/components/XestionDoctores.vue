@@ -308,6 +308,7 @@ const novoDoctor = reactive({
   movildoc: "",
   coledoc: "",
   espedoc: "",
+  rol: "doctor",
 });
 
 onMounted(async () => {

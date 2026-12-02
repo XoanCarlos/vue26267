@@ -85,7 +85,7 @@ router.put("/:dni", async (req, res) => {
       req.body.dnipac = req.body.dnipac.trim().toUpperCase();
     }
 
-    const paciente = await Paciente.findOneAndUpdate(
+    const paciente = await Paciente.findOneAndReplace(
       { dnipac: dni },
       req.body,
       { new: true, runValidators: true },

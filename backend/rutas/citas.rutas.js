@@ -9,7 +9,7 @@ router.get("/", async (req, res) => {
   try {
     const citas = await Cita.find();
     res.json(citas);
-  // eslint-disable-next-line no-unused-vars
+   
   } catch (error) {
     res.status(500).json({
       mensaje: "Error al obtener todas las citas",
@@ -71,7 +71,7 @@ router.post("/", async (req, res) => {
 // Modificar cita
 router.put("/:id", async (req, res) => {
   try {
-    const cita = await Cita.findOneAndUpdate(
+    const cita = await Cita.findOneAndReplace(
       { _id: req.params.id },
       req.body,
       { new: true },

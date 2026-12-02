@@ -14,6 +14,7 @@ const PacienteSchema = new mongoose.Schema(
     propac: { type: String, required: false},
     munipac: { type: String, required: false},
     lopdpac: { type: Boolean, required: true},
+    rol: { type: String, default: "paciente" }, // rol por defecto es paciente
     },
 
     {

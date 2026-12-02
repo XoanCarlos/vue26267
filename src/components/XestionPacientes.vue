@@ -16,13 +16,14 @@
             v-model="novoPaciente.dnipac"
             type="text"
             required
+            v-bind:disabled="editando"
             :class="[
               'flex-1 px-3 py-1 text-sm text-center border rounded-xl focus:outline-none box-border transition-all',
               !dniValido
                 ? 'border-red-400 bg-red-50 ring-2 ring-red-200'
                 : 'border-gray-300 focus:ring-2 focus:ring-[#1ec9a4] focus:border-transparent'
             ]"
-            @blur="validarDni"
+            @blur="validarDni"           
           >
         </div>
 
@@ -380,6 +381,7 @@ const novoPaciente = reactive({
   propac: "",
   munipac: "",
   lopdpac: false,
+  rol: "paciente",
 });
 
 onMounted(async () => {

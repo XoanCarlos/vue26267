@@ -79,16 +79,6 @@
           Citas
         </RouterLink>
       </li>
-      <li>
-        <RouterLink
-          to="/sobrenos"
-          class="text-white no-underline font-medium whitespace-nowrap hover:text-[#ffe66d] transition-colors py-1 inline-block"
-          active-class="border-b-2 border-[#ffe66d]"
-          @click="isOpen = false"
-        >
-          Sobre nós
-        </RouterLink>
-      </li>
       <li class="relative">
         <button
           type="button"
@@ -169,6 +159,7 @@ const mostrarMenu = ref(false);
 const isOpen = ref(false);
 const authStore = useauthStore();
 console.log("Estado de autenticación:", authStore.estaAutenticado, authStore.usuario, authStore.token, authStore.rol);
+
 function cerrarSesion() {
   authStore.logout();
   mostrarMenu.value = false;

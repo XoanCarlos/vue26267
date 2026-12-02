@@ -13,6 +13,14 @@
       </li>
       <li>
         <router-link
+          to="/sobrenos"
+          class="text-white hover:text-[#ffe66d] transition-colors underline-offset-2 hover:underline font-medium"
+        >
+          Acerca de nós
+        </router-link>
+      </li>
+      <li>
+        <router-link
           to="/empleo"
           class="text-white hover:text-[#ffe66d] transition-colors underline-offset-2 hover:underline font-medium"
         >
