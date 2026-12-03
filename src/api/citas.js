@@ -3,18 +3,12 @@ import { getDoctores } from "./doctores.js"
 
 const API_URL = "http://localhost:3000/api/citas";
 
-// Obtener citas de un paciente
-export async function getCitasPaciente(dnipac) {
-
-  const respuesta = await axios.get(`${API_URL}/${dnipac}`);
-
-  const citas = respuesta.data;
-
+async function enriquecerCitasConDoctor(citas) {
   const doctores = await getDoctores();
 
-  const citasCompletas = citas.map(cita => {
-
-    const doctor = doctores.find(doc => doc._id === cita.doctorId);
+  return citas.map(cita => {
+    const doctorId = cita.doctorId?._id ?? cita.doctorId;
+    const doctor = doctores.find(doc => doc._id === doctorId);
 
     return {
       ...cita,
@@ -22,9 +16,24 @@ export async function getCitasPaciente(dnipac) {
       apeldoc: doctor?.apeldoc || "",
       espedoc: doctor?.espedoc || ""
     };
-
   });
-  console.log(citasCompletas)
+}
+
+// Obtener citas de un paciente (opcionalmente filtradas por doctorId)
+export async function getCitasPaciente(dnipac, doctorId) {
+
+  const respuesta = await axios.get(`${API_URL}/${dnipac}`, {
+    params: doctorId ? { doctorId } : {},
+  });
+
+  const citas = doctorId
+    ? respuesta.data.filter(
+        cita => (cita.doctorId?._id ?? cita.doctorId) === doctorId
+      )
+    : respuesta.data;
+
+  const citasCompletas = await enriquecerCitasConDoctor(citas);
+  console.log(citasCompletas);
   return citasCompletas;
 }
 
@@ -45,16 +54,5 @@ export async function deleteCita(id) {
 
 export async function getCitas() {
   const respuesta = await axios.get(API_URL); // GET a http://localhost:3000/api/citas
-  const citas = respuesta.data;
-  const doctores = await getDoctores();
-
-  return citas.map(cita => {
-    const doctor = doctores.find(doc => doc._id === cita.doctorId);
-    return {
-      ...cita,
-      nomedoc: doctor?.nomedoc || "",
-      apeldoc: doctor?.apeldoc || "",
-      espedoc: doctor?.espedoc || ""
-    };
-  });
+  return enriquecerCitasConDoctor(respuesta.data);
 }

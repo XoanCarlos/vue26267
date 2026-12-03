@@ -188,7 +188,7 @@
     <div class="flex flex-col md:flex-row justify-between items-center bg-[#1ec9a4] text-white py-1 px-4 rounded mb-4 gap-2">
       <h4 class="text-lg font-semibold flex items-center">
         <span>📋 Listaxe de Citas </span>
-        <span class="text-red-200 ml-2"> {{ listarTodas ? "(Todas)" : nomePac }} </span>
+        <span class="text-red-200 ml-2"> {{ listarTodas ? "(Todas)" : nomePac || (nomeDoc ? `Dr. ${nomeDoc}` : "") }} </span>
       </h4>
 
       <div class="flex items-center gap-3 ml-auto">
@@ -196,7 +196,7 @@
           <label
             for="listarTodas"
             class="text-sm font-medium cursor-pointer"
-          >Listar Todas</label>
+          >Listar Citas</label>
           <input 
             id="listarTodas" 
             v-model="listarTodas" 
@@ -204,16 +204,6 @@
             class="w-4 h-4 cursor-pointer accent-[#1bb191]"
           >
         </div>
-
-        <button
-          type="button"
-          class="w-8 h-8 flex items-center justify-center text-lg bg-white/20 hover:bg-white/30 rounded cursor-pointer transition-colors"
-          title="Recargar citas"
-          aria-label="Recargar citas"
-          @click="cargarDatos"
-        >
-          ⟳
-        </button>
       </div>
     </div>
 
@@ -372,26 +362,51 @@ onMounted(async () => {
 
 async function cargarDatos() {
   try {
+    // Cargar todas as citas desde a API
     citasOriginales.value = await getCitas(); 
   } catch (error) {
     console.error("Erro ao cargar os datos:", error);
   }
 }
 
-const citas = computed(() => {
-  if (listarTodas.value) {
-    return citasOriginales.value;
-  }
-  
-  const dniBusqueda = novaCita.pacienteDNI.trim();
-  if (!dniBusqueda) {
-    return [];
+function compararCitasDesc(a, b) {
+  const fechaA = Date.parse(a.fecha) || 0;
+  const fechaB = Date.parse(b.fecha) || 0;
+
+  if (fechaB !== fechaA) {
+    return fechaB - fechaA;
   }
 
-  return citasOriginales.value.filter(cita => {
-    const dniCita = cita.pacienteDNI?._id ?? cita.pacienteDNI;
-    return dniCita === dniBusqueda;
-  });
+  return String(b.hora || "").localeCompare(String(a.hora || ""));
+}
+
+const citas = computed(() => {
+  const dniBusqueda = String(novaCita.pacienteDNI || "").trim();
+  const doctorIdBusqueda = String(novaCita.doctorId || "").trim();
+
+  let resultado;
+  if (listarTodas.value) {
+    resultado = [...citasOriginales.value];
+  } else if (!dniBusqueda && !doctorIdBusqueda) {
+    return [];
+  } else {
+    resultado = citasOriginales.value.filter(cita => {
+      const dniCita = String(cita.pacienteDNI?._id ?? cita.pacienteDNI ?? "").trim();
+      const doctorCita = String(cita.doctorId?._id ?? cita.doctorId ?? "").trim();
+
+      if (dniBusqueda && dniCita !== dniBusqueda) {
+        return false;
+      }
+
+      if (doctorIdBusqueda && doctorCita !== doctorIdBusqueda) {
+        return false;
+      }
+
+      return true;
+    });
+  }
+
+  return resultado.sort(compararCitasDesc);
 });
 
 async function guardarCita() {
@@ -459,6 +474,7 @@ function limpiaFormcita() {
   // Limpiar las variables independientes
   doctorStore.apellido = "";
   nomeDoc.value = "";
+  doctorStore.id = "";
   nomePac.value = "";
   pacienteStore.dnipac = "";
   pacienteStore.apelpac = "";

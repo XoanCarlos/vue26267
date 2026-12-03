@@ -17,20 +17,32 @@ router.get("/", async (req, res) => {
   }
 });
     
-// Obtener citas por paciente (por DNI)
-router.get("/:dni", async (req, res) => {
+async function obtenerCitasPaciente(req, res) {
   try {
-    const citas = await Cita.find({
+    const filtro = {
       pacienteDNI: req.params.dni,
-    });
+    };
+
+    const doctorId =
+      req.params.doctorId || req.query.doctorId || req.query.doctor_id;
+    if (doctorId) {
+      filtro.doctorId = doctorId;
+    }
+
+    const citas = await Cita.find(filtro);
 
     res.json(citas);
   } catch (error) {
     res.status(500).json({
-      mensaje: "Error al obtener citas por paciente", error: error.message
+      mensaje: "Error al obtener citas por paciente",
+      error: error.message,
     });
   }
-});
+}
+
+// Obtener citas por paciente (por DNI) y opcionalmente por doctorId
+router.get("/:dni/:doctorId", obtenerCitasPaciente);
+router.get("/:dni", obtenerCitasPaciente);
 
 // Crear cita
 router.post("/", async (req, res) => {
